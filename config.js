@@ -19,8 +19,8 @@ window.PL_CONFIG = {
     {
       email: "sevenphandn76@gmail.com",
       password: "191314@",
-      name: "Thanh vien Phan Gia",
-      role: "member"
+      name: "Phan Gia",
+      role: "B191314@"
     }
   ]
 };

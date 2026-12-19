@@ -3091,34 +3091,7 @@ details.acct-menu summary::-webkit-details-marker{display:none}
   try { acct.token = localStorage.getItem(TK_KEY); } catch (e) { }
 
   function apiCall(method, path, body) {
-   function apiCall(method, path, body) {
-    var cfg = window.PL_CONFIG || {};
-    if (cfg.authMode === 'local' && path === 'auth/login') {
-      var users = Array.isArray(cfg.demoUsers) ? cfg.demoUsers : [];
-      var email = String((body && body.email) || '').trim().toLowerCase();
-      var password = String((body && body.password) || '');
-      var found = users.find(function (u) {
-        return String(u.email || '').trim().toLowerCase() === email && String(u.password || '') === password;
-      });
-      if (!found) {
-        return Promise.reject(new Error('Sai tên đăng nhập hoặc mật khẩu (demoUsers).'));
-      }
-      var token = 'local_' + btoa(unescape(encodeURIComponent(found.email)));
-      return Promise.resolve({
-        ok: true,
-        token: token,
-        user: {
-          email: found.email,
-          name: found.name || found.email,
-          role: found.role || 'member'
-        }
-      });
-    }
-
     if (!API) {
-      var ce = new Error('Trang chưa được nối với máy chủ tài khoản (thiếu địa chỉ trong config.js).'); ce.code = 'no_api';
-      return Promise.reject(ce);
-    } if (!API) {
       var ce = new Error('Trang chưa được nối với máy chủ tài khoản (thiếu địa chỉ trong config.js).'); ce.code = 'no_api';
       return Promise.reject(ce);
     }

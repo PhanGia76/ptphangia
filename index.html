@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Phan Gia — Lá Số &amp; Luận Giải</title>
+  <style>
+    :root {
+      --paper: #f6f2e9;
+      --card: #fcfaf5;
+      --ink: #1b2420;
+      --ink-2: #4a5a52;
+      --ink-3: #728279;
+      --gold: #9b7a28;
+      --gold-soft: #eadfc2;
+      --jade: #1f5c3e;
+      --jade-soft: #dcece3;
+      --seal: #94261c;
+      --line: #d8d0c0;
+      --ok: #1b6b3a;
+    }
+    :root[data-theme="jade"] {
+      --paper: #eef4ef;
+      --card: #f9fcf9;
+      --ink: #152219;
+      --ink-2: #425849;
+      --ink-3: #6e8375;
+      --jade: #1f5c3e;
+      --jade-soft: #d9ece2;
+      --line: #cfe0d5;
+    }
+    :root[data-theme="dark"] {
+      --paper: #141916;
+      --card: #1c231f;
+      --ink: #eef2ee;
+      --ink-2: #b9c5be;
+      --ink-3: #839189;
+      --gold: #d2b15b;
+      --gold-soft: #2e291b;
+      --jade: #3c8d65;
+      --jade-soft: #1d3328;
+      --seal: #c84b3c;
+      --line: #2d3832;
+      --ok: #4cc379;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 20px 16px 48px; }
+    header {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; padding-bottom: 14px; border-bottom: 2px solid var(--gold);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .logo {
+      width: 46px; height: 46px; border-radius: 50%;
+      background: var(--seal); color: #fff; font-weight: 700;
+      display: grid; place-items: center; font-size: 18px;
+    }
+    .brand h1 { margin: 0; font-size: 22px; }
+    .brand p { margin: 0; font-size: 12px; color: var(--ink-3); letter-spacing: .06em; }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    button, .btn {
+      border: 1px solid var(--line); background: var(--card); color: var(--ink);
+      padding: 8px 14px; border-radius: 8px; font-size: 14px; font-weight: 600;
+      cursor: pointer; text-decoration: none;
+    }
+    button.primary { background: var(--seal); border-color: var(--seal); color: #fff; }
+    button.jade { background: var(--jade); border-color: var(--jade); color: #fff; }
+    .tabs { display: flex; gap: 8px; margin: 16px 0 20px; flex-wrap: wrap; }
+    .tabs button[aria-pressed="true"] {
+      background: var(--jade); border-color: var(--jade); color: #fff;
+    }
+    .grid { display: grid; grid-template-columns: 360px 1fr; gap: 20px; align-items: start; }
+    @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px;
+    }
+    label { display: block; font-size: 12px; font-weight: 700; color: var(--ink-2); margin: 12px 0 5px; text-transform: uppercase; }
+    input, select {
+      width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--line);
+      background: var(--paper); color: var(--ink); font-size: 15px;
+    }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .row3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+    .status-bar {
+      margin-top: 12px; padding: 10px 12px; border-radius: 8px;
+      background: var(--jade-soft); color: var(--ink); font-size: 13px;
+    }
+    .err { color: var(--seal); font-size: 13px; margin-top: 8px; min-height: 18px; }
+    .ok { color: var(--ok); font-size: 13px; margin-top: 8px; min-height: 18px; }
+    .chart-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 14px;
+    }
+    @media (max-width: 640px) { .chart-grid { grid-template-columns: repeat(2, 1fr); } }
+    .palace {
+      border: 1px solid var(--line); border-radius: 8px; padding: 10px; background: var(--paper); min-height: 92px;
+    }
+    .palace strong { display: block; font-size: 12px; color: var(--gold); }
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,.55);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%; max-width: 440px; background: var(--card); border: 1px solid var(--line);
+      border-radius: 14px; padding: 22px;
+    }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .modal-head h2 { margin: 0; font-size: 20px; }
+    @media print {
+      header, .tabs, .form-col, .modal-backdrop, .no-print { display: none !important; }
+      .grid { grid-template-columns: 1fr; }
+      body { background: #fff; color: #000; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">PG</div>
+        <div>
+          <h1>Phan Gia</h1>
+          <p>LÁ SỐ TỬ VI · TÂM KHÔNG · PHƯỚC TÀI</p>
+        </div>
+      </div>
+      <div class="actions">
+        <button type="button" data-theme="light" aria-pressed="true">Giấy dó</button>
+        <button type="button" data-theme="jade" aria-pressed="false">Ngọc bích</button>
+        <button type="button" data-theme="dark" aria-pressed="false">Đêm tối</button>
+        <button type="button" class="primary" id="btnOpenLogin">Đăng nhập</button>
+      </div>
+    </header>
+
+    <nav class="tabs" aria-label="Chọn chủ đề">
+      <button type="button" data-topic="tuvi" aria-pressed="true">Tử Vi</button>
+      <button type="button" data-topic="tamkhong" aria-pressed="false">Tâm Không</button>
+      <button type="button" data-topic="phuoctai" aria-pressed="false">Phước Tài</button>
+    </nav>
+
+    <div class="status-bar" id="authStatus">
+      Chưa đăng nhập — bấm <strong>Đăng nhập</strong> để mở khóa lập lá số và tải luận giải.
+    </div>
+
+    <div class="grid">
+      <section class="card form-col">
+        <h2 style="margin:0 0 6px;font-size:18px;">Lập lá số</h2>
+        <p style="margin:0;font-size:13px;color:var(--ink-2);">Nhập thông tin bên dưới để xem trước lá số theo chủ đề đang chọn.</p>
+
+        <label for="inpName">Họ và tên</label>
+        <input id="inpName" type="text" placeholder="VD: Phan Gia" value="Phan Gia" />
+
+        <div class="row2">
+          <div>
+            <label for="selGender">Giới tính</label>
+            <select id="selGender">
+              <option value="Nam">Nam</option>
+              <option value="Nữ">Nữ</option>
+            </select>
+          </div>
+          <div>
+            <label for="selCalendar">Loại lịch</label>
+            <select id="selCalendar">
+              <option value="Dương lịch">Dương lịch</option>
+              <option value="Âm lịch">Âm lịch</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row3">
+          <div>
+            <label for="inpDay">Ngày</label>
+            <input id="inpDay" type="number" min="1" max="31" value="16" />
+          </div>
+          <div>
+            <label for="inpMonth">Tháng</label>
+            <input id="inpMonth" type="number" min="1" max="12" value="12" />
+          </div>
+          <div>
+            <label for="inpYear">Năm</label>
+            <input id="inpYear" type="number" min="1900" max="2100" value="1970" />
+          </div>
+        </div>
+
+        <div class="row2">
+          <div>
+            <label for="inpHour">Giờ sinh</label>
+            <input id="inpHour" type="number" min="0" max="23" value="8" />
+          </div>
+          <div>
+            <label for="inpViewYear">Năm xem</label>
+            <input id="inpViewYear" type="number" min="1900" max="2100" value="2026" />
+          </div>
+        </div>
+
+        <div class="actions no-print" style="margin-top:16px;">
+          <button type="button" class="jade" id="btnRender">Cập nhật lá số</button>
+          <button type="button" id="btnPrint">In / Lưu PDF</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;">
+          <div>
+            <h2 id="topicTitle" style="margin:0;font-size:20px;">Lá số Tử Vi</h2>
+            <div id="chartMeta" style="font-size:13px;color:var(--ink-2);margin-top:4px;"></div>
+          </div>
+          <span id="memberBadge" style="font-size:12px;color:var(--ink-3);">Chế độ xem thử</span>
+        </div>
+
+        <div class="chart-grid" id="chartGrid"></div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Modal Đăng nhập -->
+  <div class="modal-backdrop" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="loginTitle">Đăng nhập thành viên</h2>
+        <button type="button" id="btnCloseLogin">Đóng</button>
+      </div>
+      <p style="margin:8px 0 0;font-size:13px;color:var(--ink-2);">Vui lòng đăng nhập để lập lá số và tải bản luận giải.</p>
+
+      <form id="loginForm">
+        <label for="loginEmail">Tên đăng nhập</label>
+        <input id="loginEmail" type="email" required value="sevenphandn76@gmail.com" />
+
+        <label for="loginPass">Mật khẩu</label>
+        <input id="loginPass" type="password" required placeholder="Nhập mật khẩu" />
+
+        <div class="err" id="loginError"></div>
+        <div class="ok" id="loginSuccess"></div>
+
+        <button type="submit" class="primary" style="width:100%;margin-top:12px;padding:11px;">Đăng nhập</button>
+      </form>
+
+      <p id="contactNote" style="margin:14px 0 0;font-size:12px;color:var(--ink-3);"></p>
+    </div>
+  </div>
+
+  <!-- Nạp config.js truoc script chinh -->
+  <script src="./config.js"></script>
+  <script>
+    (function () {
+      const cfg = window.PL_CONFIG || {};
+      const authMode = cfg.authMode || "local";
+      const apiUrl = cfg.apiUrl || window.PL_API || "";
+      const contactText = cfg.contact || window.PL_CONTACT || "Liên hệ quản trị viên để được cấp tài khoản.";
+
+      const PALACES = [
+        "Mệnh", "Phụ Mẫu", "Phúc Đức", "Điền Trạch",
+        "Quan Lộc", "Nô Bộc", " Thiên Di", "Tật Ách",
+        "Tài Bạch", "Tử Tức", "Phu Thê", "Huynh Đệ"
+      ];
+      const TOPICS = {
+        tuvi: { title: "Lá số Tử Vi", note: "An cung 12 địa chi & vận hạn năm xem." },
+        tamkhong: { title: "Bản đồ Tâm Không", note: "Chỉ số bảo tháp, tiền nổi - tiền chìm & 6 Chữ Vàng." },
+        phuoctai: { title: "Hành trình Phước Tài", note: "Công thức 8 bước, Sổ Gieo Phước & cải vận." }
+      };
+
+      let currentTopic = "tuvi";
+      let sessionUser = null;
+
+      const $ = (id) => document.getElementById(id);
+
+      // Theme switcher
+      document.querySelectorAll("[data-theme]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const t = btn.dataset.theme;
+          document.documentElement.setAttribute("data-theme", t);
+          document.querySelectorAll("[data-theme]").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+          try { localStorage.setItem("pg.theme", t); } catch (e) {}
+        });
+      });
+      try {
+        const savedTheme = localStorage.getItem("pg.theme");
+        if (savedTheme) {
+          document.documentElement.setAttribute("data-theme", savedTheme);
+          document.querySelectorAll("[data-theme]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.theme === savedTheme)));
+        }
+      } catch (e) {}
+
+      // Topic tabs
+      document.querySelectorAll("[data-topic]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          currentTopic = btn.dataset.topic;
+          document.querySelectorAll("[data-topic]").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+          renderChart();
+        });
+      });
+
+      function renderChart() {
+        const t = TOPICS[currentTopic] || TOPICS.tuvi;
+        const name = ($("inpName").value || "Phan Gia").trim();
+        const gender = $("selGender").value;
+        const cal = $("selCalendar").value;
+        const d = $("inpDay").value || 1;
+        const m = $("inpMonth").value || 1;
+        const y = $("inpYear").value || 1990;
+        const h = $("inpHour").value || 0;
+        const vy = $("inpViewYear").value || 2026;
+
+        $("topicTitle").textContent = t.title;
+        $("chartMeta").textContent = `${name} · ${gender} · Sinh ${d}/${m}/${y} (${cal}) · Giờ ${h}h · Xem năm ${vy} — ${t.note}`;
+
+        $("chartGrid").innerHTML = PALACES.map((p, i) => `
+          <div class="palace">
+            <strong>${i + 1}. ${p.trim()}</strong>
+            <div style="font-size:13px;margin-top:4px;">${currentTopic === "tuvi" ? "Cung vị tiêu chuẩn" : currentTopic === "tamkhong" ? "Trường năng lượng #" + ((i % 9) + 1) : "Hạt phước #" + ((i % 5) + 1)}</div>
+          </div>
+        `).join("");
+      }
+
+      function updateAuthUI() {
+        if (sessionUser) {
+          $("authStatus").innerHTML = `Đã đăng nhập: <strong>${sessionUser.name || sessionUser.email}</strong> (${sessionUser.email}) — <button type="button" id="btnLogout" style="padding:3px 9px;font-size:12px;">Đăng xuất</button>`;
+          $("memberBadge").textContent = "Thành viên đã xác thực";
+          $("btnOpenLogin").textContent = "Tài khoản";
+          const btnLogout = $("btnLogout");
+          if (btnLogout) {
+            btnLogout.addEventListener("click", () => {
+              sessionUser = null;
+              try { localStorage.removeItem("pg.session"); } catch (e) {}
+              updateAuthUI();
+            });
+          }
+        } else {
+          $("authStatus").innerHTML = `Chưa đăng nhập — bấm <strong>Đăng nhập</strong> để mở khóa lập lá số và tải luận giải.`;
+          $("memberBadge").textContent = "Chế độ xem thử";
+          $("btnOpenLogin").textContent = "Đăng nhập";
+        }
+      }
+
+      // Modal controls
+      $("contactNote").textContent = contactText;
+      $("btnOpenLogin").addEventListener("click", () => {
+        $("loginError").textContent = "";
+        $("loginSuccess").textContent = "";
+        $("loginModal").classList.add("open");
+      });
+      $("btnCloseLogin").addEventListener("click", () => $("loginModal").classList.remove("open"));
+      $("loginModal").addEventListener("click", (e) => {
+        if (e.target === $("loginModal")) $("loginModal").classList.remove("open");
+      });
+
+      $("loginForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        $("loginError").textContent = "";
+        $("loginSuccess").textContent = "";
+
+        const email = $("loginEmail").value.trim().toLowerCase();
+        const password = $("loginPass").value;
+
+        try {
+          if (authMode === "remote") {
+            if (!apiUrl || apiUrl.includes("YOUR-AUTH-SERVER-URL")) {
+              throw new Error("Chưa cấu hình apiUrl thật trong config.js.");
+            }
+            const res = await fetch(apiUrl, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ email, password })
+            });
+            const data = await res.json();
+            if (!res.ok || !data.ok) {
+              throw new Error(data.message || "Sai tên đăng nhập hoặc mật khẩu.");
+            }
+            sessionUser = data.user || { email };
+          } else {
+            const users = Array.isArray(cfg.demoUsers) ? cfg.demoUsers : [];
+            const found = users.find(
+              (u) => String(u.email || "").toLowerCase() === email && String(u.password || "") === password
+            );
+            if (!found) {
+              throw new Error("Sai tên đăng nhập hoặc mật khẩu (kiểm tra demoUsers trong config.js).");
+            }
+            sessionUser = { email: found.email, name: found.name || found.email, role: found.role || "member" };
+          }
+
+          try { localStorage.setItem("pg.session", JSON.stringify(sessionUser)); } catch (err) {}
+          $("loginSuccess").textContent = "Đăng nhập thành công.";
+          updateAuthUI();
+          setTimeout(() => $("loginModal").classList.remove("open"), 500);
+        } catch (err) {
+          $("loginError").textContent = err.message || "Không thể đăng nhập.";
+        }
+      });
+
+      $("btnRender").addEventListener("click", renderChart);
+      $("btnPrint").addEventListener("click", () => window.print());
+
+      try {
+        const savedSession = localStorage.getItem("pg.session");
+        if (savedSession) sessionUser = JSON.parse(savedSession);
+      } catch (e) {}
+
+      updateAuthUI();
+      renderChart();
+    })();
+  </script>
+</body>
+</html>
